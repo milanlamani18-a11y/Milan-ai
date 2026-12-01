@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Milan AI</title>
+<style>
+:root{--bg:#0b0d12;--panel:#131720;--panel2:#1a202b;--text:#f3f5f8;--muted:#929baa;--accent:#9bbcff;--border:#252d39}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;height:100dvh}
+.app{height:100%;display:flex;max-width:1200px;margin:auto}
+.sidebar{width:260px;background:#0e1117;border-right:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:16px}
+.brand{font-weight:750;font-size:21px;letter-spacing:.2px}.brand span{color:var(--accent)}
+.new{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:12px;border-radius:12px;text-align:left;font-size:15px}
+.side-note{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.5}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:60px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;color:var(--muted)}
+.chat{flex:1;overflow:auto;padding:24px 18px 12px;display:flex;flex-direction:column;align-items:center}
+.welcome{margin:auto 0;text-align:center;max-width:650px}
+.logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#34465f,#172334);border:1px solid #44566e;display:grid;place-items:center;margin:0 auto 16px;font-size:24px}
+h1{font-size:30px;margin:0 0 8px} .welcome p{color:var(--muted);margin:0 0 25px}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.suggestions button{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:13px;border-radius:13px;text-align:left}
+.messages{width:min(760px,100%);display:flex;flex-direction:column;gap:16px}
+.msg{padding:14px 16px;border-radius:16px;line-height:1.5;max-width:90%;white-space:pre-wrap}
+.user{align-self:flex-end;background:#263244}.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--border)}
+.composer-wrap{padding:12px 16px 18px;display:flex;justify-content:center}
+.composer{width:min(760px,100%);background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:10px;display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;min-height:44px;max-height:130px;padding:10px}
+.send{background:var(--accent);color:#101722;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding-bottom:10px}
+@media(max-width:650px){.sidebar{display:none}.top{height:54px;padding:0 14px}.chat{padding:15px 12px}.suggestions{grid-template-columns:1fr}h1{font-size:27px}.composer-wrap{padding:10px 10px 12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">✦ Milan <span>AI</span></div>
+    <button class="new" onclick="newChat()">＋ New chat</button>
+    <div class="side-note">Your personal AI workspace.<br><br>Prototype: chat design is ready. AI connection will be added securely in the next step.</div>
+  </aside>
+  <main class="main">
+    <div class="top">Milan AI <span style="margin-left:auto">Prototype</span></div>
+    <section class="chat" id="chat">
+      <div class="welcome" id="welcome">
+        <div class="logo">✦</div>
+        <h1>What can I help with?</h1>
+        <p>Welcome to Milan AI — your personal assistant.</p>
+        <div class="suggestions">
+          <button onclick="suggest('Give me a business idea I can start on a small budget.')">💡 Business ideas</button>
+          <button onclick="suggest('Help me create an Instagram Reel script.')">🎬 Create a Reel</button>
+          <button onclick="suggest('Explain something to me in simple Hindi.')">📚 Learn something</button>
+          <button onclick="suggest('Help me plan my day.')">🗓️ Plan my day</button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message Milan AI..." onkeydown="handleKey(event)"></textarea>
+        <button class="send" onclick="send()">Send</button>
+      </div>
+    </div>
+    <div class="footer">Milan AI can make mistakes. Verify important information.</div>
+  </main>
+</div>
+<script>
+function suggest(text){document.getElementById('input').value=text;send()}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}
+function newChat(){document.getElementById('messages').innerHTML='';document.getElementById('welcome').style.display='';}
+function send(){
+ const box=document.getElementById('input'), text=box.value.trim(); if(!text)return;
+ document.getElementById('welcome').style.display='none';
+ const messages=document.getElementById('messages');
+ const u=document.createElement('div');u.className='msg user';u.textContent=text;messages.appendChild(u);
+ const b=document.createElement('div');b.className='msg bot';b.textContent='Your message is received. The AI engine is not connected yet. In the next step, we will connect a free/available AI provider through a secure backend.';messages.appendChild(b);
+ box.value='';messages.scrollTop=messages.scrollHeight;
+}
+</script>
+</body>
+</html>
